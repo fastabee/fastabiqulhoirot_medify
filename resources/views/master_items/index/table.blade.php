@@ -1,10 +1,9 @@
-
-
 <table id="table" class="table table-striped" style="width:100%">
     <thead>
         <tr>
             <th>Kode</th>
             <th>Nama</th>
+            <!-- <th>Kategori</th> -->
             <th>Jenis</th>
             <th>Harga Beli</th>
             <th>Harga Jual</th>

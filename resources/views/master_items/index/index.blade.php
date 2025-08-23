@@ -6,6 +6,9 @@
         <div class="col-md-8">
             <div class="form-group mb-2">
                 <a href="{{url('master-items/form/new')}}" class="btn btn-secondary">+ Master Items Baru</a>
+                <a href="{{ route('kategori_item') }}">
+                    <button style="width: 300px; " class="btn btn-danger">Data Kategori</button>
+                </a>
             </div>
             <div class="card">
                 <div class="card-header">Daftar Master Items</div>
