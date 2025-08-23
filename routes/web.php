@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\KategoriItems;
 use App\Http\Controllers\MasterItemsController;
+use App\Http\Controllers\MasterItem;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,7 +24,7 @@ Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-Route::get('/master-items', [App\Http\Controllers\MasterItemsController::class, 'index']);
+Route::get('/master-items', [App\Http\Controllers\MasterItem::class, 'index']);
 Route::get('/master-items/search', [App\Http\Controllers\MasterItemsController::class, 'search']);
 Route::get('/master-items/form/{method}/{id?}', [App\Http\Controllers\MasterItemsController::class, 'formView']);
 Route::post('/master-items/form/{method}/{id?}', [App\Http\Controllers\MasterItemsController::class, 'formSubmit']);
@@ -41,9 +42,9 @@ Route::delete('kategori_destroy', [KategoriItems::class, 'destroy'])->name('kate
 Route::get('kategori/{id}/items', [KategoriItems::class, 'showItems'])->name('kategori.items');
 Route::get('/kategori_item', [KategoriItems::class, 'index'])->name('kategori_item');
 Route::get('/master-items', [MasterItemsController::class, 'index'])->name('master-items');
-// Route::get('/bahasa/list', [BahasaController::class, 'index']);
 
-// Route::post('tambah/bahasa', [BahasaController::class, 'insert_bahasa'])->name("tambah/bahasa");
+Route::get('data_item', [MasterItem::class, 'index'])->name('data_item');
+Route::post('/items/store', [MasterItem::class, 'store'])->name('items.store');
 
-// Route::post('hapus/bahasa/{id}', [BahasaController::class, 'delete'])->name('hapus/bahasa');;
-// Route::post('update/bahasa/{id}', [BahasaController::class, 'update'])->name('update/bahasa');
+Route::put('/items/{id}', [MasterItem::class, 'update'])->name('items.update');
+Route::delete('/items/{id}', [MasterItem::class, 'destroy'])->name('items.destroy');

@@ -8,7 +8,7 @@
                 <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#modalKategori">
                     + Master Items Kategori
                 </button>
-                <a href="{{ route('master-items') }}">
+                <a href="{{ route('data_item') }}">
                     <button type="button" class="btn btn-secondary">
                         Kembali Ke Master Item
                     </button>

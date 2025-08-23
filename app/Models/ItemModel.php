@@ -15,7 +15,8 @@ class ItemModel extends Model
         'laba',
         'supplier',
         'jenis',
-        'idkategori'
+        'idkategori',
+        'foto'
     ];
 
 
@@ -30,5 +31,11 @@ class ItemModel extends Model
     public function kategori()
     {
         return $this->belongsTo(ModelKategori::class, 'idkategori', 'idkategori');
+    }
+
+
+    public function getItemWithKategori()
+    {
+        return $this->with('kategori')->get();
     }
 }
